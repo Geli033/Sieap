@@ -1,0 +1,429 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registro de Alumnos</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+    }
+    body {
+      background-color: aliceblue;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }                         
+
+    .contenido {
+      flex: 1;
+    }
+    .aside{
+      height: 100vh;
+      width: 300px;
+      padding: 10px;
+      background: #dee1e6;
+      color: black;
+      position: fixed;
+      transition: all .4s ease;
+    }
+    .head{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 50px;
+      margin-bottom: 30px;
+    }
+    .head img{
+      width: 50px;
+      border-radius: 50%;
+    }
+    .head ion-icon {
+      font-size: 30px;
+      cursor: pointer;
+    }
+    .profile{
+      display: flex;
+      align-items: center;
+    }
+    .profile img {
+      margin-right: 10px;
+    }
+    .options div{
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      cursor: pointer;
+      margin-bottom: 5px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+    }
+    .options div:hover{
+      background-color: rgba(255,255,255,0.254);
+      transition: all .4s ease-in-out;
+    }
+    .options ion-icon{
+      font-size: 1.4rem;
+      margin-right: 10px;
+    }
+    /*MODIFICADORES AL CERRAR EL MENU*/
+    .aside.active{
+      width: 70px;
+      transition: all .4s ease;
+    }
+    .aside.active .option,
+    .aside.active .profile{
+      display: none;
+    }
+    .aside.active .head ion-icon{
+      margin: auto;
+    }
+    .aside.active .options ion-icon{
+      margin: auto;
+    }
+    footer {
+      background: #dee1e6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5px;
+      gap: 20px;
+      color: black;
+      height: 80;
+    }
+    .footer-center i {
+      margin: 0 8px;
+      font-size: 100px;
+      color: #000000;
+    }
+    .texto{
+        width: 200px;
+        height: 50px;
+        justify-content: center;
+        align-items: center;
+        position: obsulute;
+        padding-left: 60px;
+    }
+    .formulario-container {
+  padding: 30px;
+  background-color: aliceblue;
+  display: flex;
+  justify-content: center;
+}
+
+.formulario {
+  background: #d3d3d3;
+  max-width: 900px;
+  width: 100%;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.formulario-avatar {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.formulario-avatar img {
+  width: 60px;
+}
+
+.formulario-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.columna {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-normal, .input-gray, select {
+  height: 30px;
+  width: 100%;
+  padding: 4px;
+  font-size: 14px;
+  border: 1px solid #999;
+  border-radius: 5px;
+}
+
+.input-gray {
+  background-color: gray;
+  color: white;
+}
+
+.formulario-footer {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.formulario-footer button {
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #226c41;
+  padding: 14px 20px;
+  border-radius: 5px;;
+  display: inline-block;
+  text-align: center;
+  width: 170px;
+  height: 45px;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.formulario-footer button:hover {
+  background-color: #f76c0090;
+}
+.formulario-grid-solo {
+  justify-content: center;
+}
+h1{
+  text-align: center;
+  margin-top: 20px;
+  
+}
+.options a {
+    text-decoration: none;
+    color: black;         
+  }
+
+  .options a:hover {
+    color: #226c41;
+  }
+  .modal {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-contenido {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 300px;
+  width: 100%;
+}
+
+.modal-botones {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-botones button {
+  padding: 10px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#confirmarBtn {
+  background-color: #226c41;
+  color: white;
+}
+
+#cancelarBtn {
+  background-color: #d9534f;
+  color:white;
+}
+
+    </style>
+</head>
+<body>
+  <h1>Registro de Alumnos</h1>
+
+  {% if messages %}
+    <ul style="width: 900px; margin: 0 auto 20px; color: green;">
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <div class="formulario-container">
+    <form method="post" action="" class="formulario">
+      {% csrf_token %}
+      <div class="formulario-avatar">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="avatar" />
+      </div>
+
+      <div class="formulario-grid formulario-grid-solo">
+        <div class="columna">
+
+          <!-- Quité el campo ID alumno porque usualmente es autogenerado en Django -->
+          <!-- Si quieres mostrarlo, puedes hacerlo desde el contexto -->
+
+          <label for="nombre">Nombre</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            class="input-normal"
+            placeholder="Nombre del Alumno"
+            required
+            value="{{ request.POST.nombre|default_if_none:'' }}"
+          />
+
+          <label for="apellidoP">Apellido Paterno</label>
+          <input
+            type="text"
+            id="apellidoP"
+            name="apellidoP"
+            class="input-normal"
+            placeholder="Ingrese el apellido paterno"
+            required
+            value="{{ request.POST.apellidoP|default_if_none:'' }}"
+          />
+
+          <label for="apellidoM">Apellido Materno</label>
+          <input
+            type="text"
+            id="apellidoM"
+            name="apellidoM"
+            class="input-normal"
+            placeholder="Ingrese el apellido materno"
+            value="{{ request.POST.apellidoM|default_if_none:'' }}"
+          />
+
+          <label for="correo">Correo Electrónico</label>
+          <input
+            type="email"
+            id="correo"
+            name="correo"
+            class="input-normal"
+            placeholder="Ingrese el correo electrónico"
+            value="{{ request.POST.correo|default_if_none:'' }}"
+          />
+
+          <label for="carrera">Carrera</label>
+          <select id="carrera" name="carrera" class="input-normal">
+            <option value="">Seleccionar carrera</option>
+            <option value="TIDSM" {% if request.POST.carrera == 'TIDSM' %}selected{% endif %}>TIDSM</option>
+            <option value="REDES" {% if request.POST.carrera == 'REDES' %}selected{% endif %}>REDES</option>
+            <option value="ENTORNOS" {% if request.POST.carrera == 'ENTORNOS' %}selected{% endif %}>ENTORNOS</option>
+          </select>
+
+          <label for="matricula">Matrícula</label>
+          <input
+            type="text"
+            id="matricula"
+            name="matricula"
+            class="input-normal"
+            placeholder="Ingrese la matrícula"
+            required
+            value="{{ request.POST.matricula|default_if_none:'' }}"
+          />
+
+          <label for="cuatrimestre">Cuatrimestre</label>
+          <input
+            type="text"
+            id="cuatrimestre"
+            name="cuatrimestre"
+            class="input-normal"
+            placeholder="Ingrese el cuatrimestre"
+            value="{{ request.POST.cuatrimestre|default_if_none:'' }}"
+          />
+
+          <label for="telefono">Teléfono</label>
+          <input
+            type="text"
+            id="telefono"
+            name="telefono"
+            class="input-normal"
+            placeholder="Ingrese el teléfono"
+            value="{{ request.POST.telefono|default_if_none:'' }}"
+          />
+
+          <!-- Los campos username y password se generan automáticamente -->
+
+          <label for="tutor">Tutor</label>
+          <select id="tutor" name="tutor" class="input-normal">
+            <option value="">Seleccionar tutor</option>
+            {% for tutor in tutores %}
+              <option value="{{ tutor.id }}" {% if request.POST.tutor == tutor.id|stringformat:"s" %}selected{% endif %}>{{ tutor.nombre }} {{ tutor.apellidoP }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="formulario-footer">
+        <button type="submit">Continuar</button>
+      </div>
+    </form>
+  </div>
+
+  <aside class="aside active" id="aside">
+    <div class="head">
+      <div class="profile">
+        <img src="{% static 'Logoo.png' %}" alt="Logo" />
+        <p>SIEAP</p>
+      </div>
+      <ion-icon name="menu-outline" id="menu-outline"></ion-icon>
+    </div>
+    <div class="options">
+      <div>
+        <a href="{% url 'iniciol' %}"><ion-icon name="journal-outline"></ion-icon></a>
+        <a href="{% url 'iniciol' %}" class="option">Registros</a>
+      </div>
+      <div>
+        <a href="{% url 'alumno' %}"><ion-icon name="id-card-outline"></ion-icon></a>
+        <a href="{% url 'alumno' %}" class="option">Alumno</a>
+      </div>
+      <div>
+        <a href="{% url 'psicologo' %}"><ion-icon name="heart-half-outline"></ion-icon></a>
+        <a href="{% url 'psicologo' %}" class="option">Psicolog@</a>
+      </div>
+      <div>
+        <a href="{% url 'tutor' %}"><ion-icon name="glasses-outline"></ion-icon></a>
+        <a href="{% url 'tutor' %}" class="option">Tutor</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="contenido"></div>
+
+  <footer>
+    <div class="footer-left">
+      <p>Universidad Tecnológica de Tlaxcala</p>
+      <img src="{% static 'logoSieap.png' %}" alt="Sieap" class="texto" />
+    </div>
+  </footer>
+
+  <script>
+    const aside = document.getElementById("aside"),
+      menu = document.getElementById("menu-outline");
+
+    menu.onclick = () => {
+      aside.classList.toggle("active");
+    };
+  </script>
+  <script
+    type="module"
+    src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+  ></script>
+  <script
+    nomodule
+    src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+  ></script>
+</body>
+</html>

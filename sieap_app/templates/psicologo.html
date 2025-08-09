@@ -1,0 +1,384 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Psicolog@</title>
+    <style>
+     @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+    }
+    body {
+      background-color: aliceblue;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }                         
+
+    .contenido {
+      flex: 1;
+    }
+    .aside{
+      height: 100vh;
+      width: 300px;
+      padding: 10px;
+      background: #dee1e6;
+      color: black;
+      position: fixed;
+      transition: all .4s ease;
+    }
+    .head{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 50px;
+      margin-bottom: 30px;
+    }
+    .head img{
+      width: 50px;
+      border-radius: 50%;
+    }
+    .head ion-icon {
+      font-size: 30px;
+      cursor: pointer;
+    }
+    .profile{
+      display: flex;
+      align-items: center;
+    }
+    .profile img {
+      margin-right: 10px;
+    }
+    .options div{
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      cursor: pointer;
+      margin-bottom: 5px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+    }
+    .options div:hover{
+      background-color: rgba(255,255,255,0.254);
+      transition: all .4s ease-in-out;
+    }
+    .options ion-icon{
+      font-size: 1.4rem;
+      margin-right: 10px;
+    }
+    /*MODIFICADORES AL CERRAR EL MENU*/
+    .aside.active{
+      width: 70px;
+      transition: all .4s ease;
+    }
+    .aside.active .option,
+    .aside.active .profile{
+      display: none;
+    }
+    .aside.active .head ion-icon{
+      margin: auto;
+    }
+    .aside.active .options ion-icon{
+      margin: auto;
+    }
+    footer {
+      background: #dee1e6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5px;
+      gap: 20px;
+      color: black;
+      height: 80;
+    }
+    .footer-center i {
+      margin: 0 8px;
+      font-size: 100px;
+      color: #000000;
+    }
+    .texto{
+        width: 200px;
+        height: 50px;
+        justify-content: center;
+        align-items: center;
+        position: obsulute;
+        padding-left: 60px;
+        }
+     .formulario-container {
+        padding: 40px;
+        background-color: #dcdcdc;
+        max-width: 800px;
+        margin: 40px auto;
+        border: 1px solid #000;
+        border-radius: 8px;
+      }
+
+      .formulario-avatar {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .formulario-avatar img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+      }
+
+      .formulario {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px 30px;
+        align-items: center;
+      }
+
+      .formulario label {
+        margin-bottom: 4px;
+      }
+
+      .formulario input,
+      .formulario select {
+        padding: 8px;
+        border: 1px solid black;
+        border-radius: 4px;
+        font-size: 1rem;
+        width: 100%;
+      }
+
+      /* Para alinear etiquetas e inputs */
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Botón en parte inferior derecha */
+      .formulario .boton-container {
+        grid-column: 2;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .formulario button {
+        text-decoration: none;
+        color: #ffffff;
+        background-color: #226c41;
+        padding: 12px 20px;
+        border-radius: 6px;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+      }
+
+      .formulario button:hover {
+        background-color: #f76c0090;
+      }
+    h1{
+      text-align: center;
+      margin-top: 20px;
+    }
+    .options a {
+    text-decoration: none;
+    color: black;         
+  }
+
+  .options a:hover {
+    color: #226c41;
+  }
+   .modal {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-contenido {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 300px;
+  width: 100%;
+}
+
+.modal-botones {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-botones button {
+  padding: 10px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#confirmarBtn {
+  background-color: #226c41;
+  color: white;
+}
+
+#cancelarBtn {
+  background-color: #d9534f;
+  color:white;
+}
+    </style>
+</head>
+<body>
+  <h1>Registro de Psicolog@</h1>
+  <div class="formulario-container">
+    <div class="formulario-avatar">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="avatar" />
+    </div>
+
+    <form method="post" action="{% url 'psicologo' %}" class="formulario">
+      {% csrf_token %}
+      <!-- Columna izquierda -->
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" placeholder="Ingrese el correo electrónico" value="{{ request.POST.correo|default_if_none:'' }}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="noEmpleado">No. Empleado</label>
+        <input type="text" id="noEmpleado" name="no_empleado" placeholder="Ingrese el número de empleado" value="{{ request.POST.no_empleado|default_if_none:'' }}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="Ingrese el número de teléfono" value="{{ request.POST.telefono|default_if_none:'' }}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre del Psicólogo" value="{{ request.POST.nombre|default_if_none:'' }}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="apellidoPaterno">Apellido Paterno</label>
+        <input type="text" id="apellidoPaterno" name="apellidoP" placeholder="Apellido Paterno del Psicólogo" value="{{ request.POST.apellidoP|default_if_none:'' }}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="apellidoMaterno">Apellido Materno</label>
+        <input type="text" id="apellidoMaterno" name="apellidoM" placeholder="Apellido Materno del Psicólogo" value="{{ request.POST.apellidoM|default_if_none:'' }}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="turno">Turno</label>
+        <select id="turno" name="turno" required>
+          <option value="Matutino" {% if request.POST.turno == "Matutino" %}selected{% endif %}>Matutino</option>
+          <option value="Vespertino" {% if request.POST.turno == "Vespertino" %}selected{% endif %}>Vespertino</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="carga">Carga administrativa</label>
+        <input type="text" id="carga" name="carga_administrativa" placeholder="Ingrese la carga administrativa" value="{{ request.POST.carga_administrativa|default_if_none:'' }}" required />
+      </div>
+
+     
+
+      
+
+      <!-- Botón alineado a la derecha -->
+      <div class="boton-container">
+        <button type="submit">Registrar Psicólogo</button>
+      </div>
+    </form>
+  </div>
+  <aside class="aside active" id="aside">
+    <div class="head">
+      <div class="profile">
+        <img src="{% static 'Logoo.png' %}" alt="Logo" />
+        <p>SIEAP</p>
+      </div>
+      <ion-icon name="menu-outline" id="menu-outline"></ion-icon>
+    </div>
+    <div class="options">
+      <div>
+        <a href="{% url 'iniciol' %}"><ion-icon name="journal-outline"></ion-icon></a>
+        <a href="{% url 'iniciol' %}" class="option">Registros</a>
+      </div>
+      <div>
+        <a href="{% url 'alumno' %}"><ion-icon name="id-card-outline"></ion-icon></a>
+        <a href="{% url 'alumno' %}" class="option">Alumno</a>
+      </div>
+      <div>
+        <a href="{% url 'psicologo' %}"><ion-icon name="heart-half-outline"></ion-icon></a>
+        <a href="{% url 'psicologo' %}" class="option">Psicolog@</a>
+      </div>
+      <div>
+        <a href="{% url 'tutor' %}"><ion-icon name="glasses-outline"></ion-icon></a>
+        <a href="{% url 'tutor' %}" class="option">Tutor</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="contenido"></div>
+
+  <!-- Modal de Confirmación -->
+  <div id="modalConfirmacion" style="display: none;" class="modal">
+    <div class="modal-contenido">
+      <p>¿Deseas guardar los cambios?</p>
+      <div class="modal-botones">
+        <button id="confirmarBtn">Sí</button>
+        <button id="cancelarBtn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-left">
+      <p>Universidad Tecnológica de Tlaxcala</p>
+      <img src="{% static 'logoSieap.png' %}" alt="Sieap" class="texto" />
+    </div>
+  </footer>
+
+  <script>
+    const aside = document.getElementById("aside"),
+      menu = document.getElementById("menu-outline");
+
+    menu.onclick = () => {
+      aside.classList.toggle("active");
+    };
+
+    const form = document.querySelector(".formulario");
+    const modal = document.getElementById("modalConfirmacion");
+    const confirmarBtn = document.getElementById("confirmarBtn");
+    const cancelarBtn = document.getElementById("cancelarBtn");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // Previene el envío inmediato
+      modal.style.display = "flex"; // Muestra el modal
+    });
+confirmarBtn.onclick = () => {
+  modal.style.display = "none"; // Oculta el modal
+  form.submit(); // Envía el formulario
+};
+
+    cancelarBtn.onclick = () => {
+      modal.style.display = "none";
+    };
+  </script>
+  <script
+    type="module"
+    src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+  ></script>
+  <script
+    nomodule
+    src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+  ></script>
+</body>
+</html>

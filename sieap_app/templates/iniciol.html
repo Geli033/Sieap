@@ -1,0 +1,586 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantalla principal</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+    /* Aquí van tus estilos CSS personalizados si los mantienes aquí directamente. */
+   
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+    }
+    body {
+      background-color: aliceblue;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .contenido {
+      flex: 1;
+    }
+    .aside{
+      height: 100vh;
+      width: 300px;
+      padding: 10px;
+      background: #dee1e6;
+      color: black;
+      position: fixed;
+      transition: all .4s ease;
+    }
+    .head{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 50px;
+      margin-bottom: 30px;
+    }
+    .head img{
+      width: 50px;
+      border-radius: 50%;
+    }
+    .head ion-icon {
+      font-size: 30px;
+      cursor: pointer;
+    }
+    .profile{
+      display: flex;
+      align-items: center;
+    }
+    .profile img {
+      margin-right: 10px;
+    }
+    .options div{
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      cursor: pointer;
+      margin-bottom: 5px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+    }
+    .options div:hover{
+      background-color: rgba(255,255,255,0.254);
+      transition: all .4s ease-in-out;
+    }
+    .options ion-icon{
+      font-size: 1.4rem;
+      margin-right: 10px;
+    }
+    /*MODIFICADORES AL CERRAR EL MENU*/
+    .aside.active{
+      width: 70px;
+      transition: all .4s ease;
+    }
+    .aside.active .option,
+    .aside.active .profile{
+      display: none;
+    }
+    .aside.active .head ion-icon{
+      margin: auto;
+    }
+    .aside.active .options ion-icon{
+      margin: auto;
+    }
+    footer {
+      background: #dee1e6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5px;
+      gap: 20px;
+      color: black;
+      height: 80;
+    }
+    .footer-center i {
+      margin: 0 8px;
+      font-size: 100px;
+      color: #000000;
+    }
+    .texto{
+        width: 200px;
+        height: 50px;
+        justify-content: center;
+        align-items: center;
+        position: obsulute;
+        padding-left: 60px;
+    }
+    .main-container {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .search-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .search-bar input {
+      padding: 0.5rem;
+      width: 200px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .filter-buttons button {
+      margin-left: 0.5rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 5px;
+      background: #006400;
+      color: white;
+      cursor: pointer;
+    }
+    h1{
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    td{
+      text-align: center;
+    }
+    th {
+      background: #f0f0f0;
+    }
+    td img {
+      width: 30px;
+      border-radius: 50%;
+    }
+    .continue-btn {
+      display: block;
+      margin: 2rem auto 0;
+      padding: 0.75rem 2rem;
+      background: #006400;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .perfil{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .perfil img{
+      width: 40px;
+      height: 40px;
+      border-radius: 50px;
+    }
+    tbody tr:hover{
+      background: rgba(137, 137, 137, 0.254);
+      cursor: pointer;
+    }
+    .status {
+      font-weight: bold;
+    }
+    .status.Activa {
+      color: #f76c00;
+    }
+    .status.Baja {
+      color: red;
+    }
+    .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+
+  .modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  .modal-buttons {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .modal-buttons button {
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  #cancelDelete {
+    background-color: #d9534f;
+    color: white;
+  }
+
+  #confirmDelete {
+    background-color: #226c41;
+    color: white;
+  }
+  .options a {
+    text-decoration: none;
+    color: black;         
+  }
+
+  .options a:hover {
+    color: #226c41;
+  }
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none; /* Deja que se oculte inicialmente */
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+
+.modal-overlay.show {
+    display: flex; /* Mostrar cuando se añade la clase "show" */
+}
+    </style>
+</head>
+<body>
+  <div class="main-container">
+    <h1>Registros</h1>
+    <div class="search-bar">
+      <input type="text" id="search" onkeyup="searchTable()" placeholder="Buscar...">
+      <div class="filter-buttons">
+        <button onclick="sortTable(4)">Rol</button>
+        <button onclick="sortTable(5)">Status</button>
+      </div>
+    </div>
+    <table id="registrosTable">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Nombre</th>
+          <th>Correo electrónico</th>
+       <!--   <th>Contraseña</th>-->
+          <th>Usuario</th>
+          <th>Rol</th>
+          <th>Status</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Eliminar</th>
+        </tr>
+      </thead>
+        <tbody id="registrosBody">
+        {% for registro in registros %}
+          <tr>
+            <td>{{ registro.id }}</td>
+            <td>
+              {% if registro.alumno %}
+                {{ registro.alumno.nombre }} {{ registro.alumno.apellidoP }}
+              {% else %}
+                -
+              {% endif %}
+            </td>
+            <td>
+              {% if registro.alumno %}
+                {{ registro.alumno.correo }}
+              {% else %}
+                -
+              {% endif %}
+            </td>
+            <td>
+              {% if registro.alumno and registro.alumno.usuario %}
+                {{ registro.alumno.usuario.username }}
+              {% else %}
+                -
+              {% endif %}
+            </td>
+            <td>
+              {% if registro.alumno %}
+                Alumno
+              {% else %}
+                -
+              {% endif %}
+            </td>
+            <td class="status {% if registro.status == 'Completada' %}Activo{% else %}Inactivo{% endif %}">
+              {{ registro.status }}
+            </td>
+            <td>{{ registro.fechaCreacion|date:"d-m-Y" }}</td>  <!-- Solo fecha -->
+            <td>{{ registro.fechaCreacion|time:"H:i" }}</td>   <!-- Hora -->
+            <td>
+              <a href="{% url 'eliminar_alumno' registro.alumno.id %}">
+                <ion-icon name="trash-outline"></ion-icon>
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+
+        {% for tutor in tutores %}
+          <tr>
+            <td>{{ tutor.id }}</td>
+            <td>{{ tutor.nombre }} </td>
+            <td>{{ tutor.usuario.email }}</td>
+           <!--   <td>{{ tutor.usuario.password }}</td>  <!-- Contraseña generada -->
+            <td>{{ tutor.usuario.username }}</td> <!-- Usuario -->
+            <td>Tutor</td>  <!-- Rol: Tutor -->
+            <td class="status {% if tutor.status == 'Activo' %}Activo{% else %}Inactivo{% endif %}">
+              {{ tutor.status }}
+            </td>
+            <td>{{ tutor.fechaCreacion|date:"d-m-Y" }}</td>  <!-- Solo fecha -->
+            <td>{{ tutor.fechaCreacion|time:"H:i" }}</td>   <!-- Hora -->
+            <td><a href="{% url 'eliminar_tutor' tutor.id %}"><ion-icon name="trash-outline"></ion-icon></a></td>
+          </tr>
+        {% endfor %}
+
+        {% for psicologo in psicologos %}
+          <tr>
+            <td>{{ psicologo.id }}</td>
+            <td>{{ psicologo.nombre }}</td>
+            <td>{{ psicologo.correo }}</td>
+       <!--     <td>{{ psicologo.usuario.password }}</td>  <!-- Contraseña generada -->
+            <td>{{ psicologo.usuario.username }}</td> <!-- Usuario -->
+            <td>Psicólogo</td>  <!-- Rol: Psicólogo -->
+            <td class="status {% if psicologo.status == 'Activo' %}Activo{% else %}Inactivo{% endif %}">
+              {{ psicologo.status }}
+            </td>
+            <td>{{ psicologo.fechaCreacion|date:"d-m-Y" }}</td>  <!-- Solo fecha -->
+            <td>{{ psicologo.fechaCreacion|time:"H:i" }}</td>   <!-- Hora -->
+            <td>
+              <a href="{% url 'eliminar_psicologo' psicologo.id %}" class="text-danger" title="Eliminar Psicólogo">
+                <ion-icon name="trash-outline"></ion-icon>
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+
+        <td>
+  {% if request.user.is_superuser %}
+    {{ registro.usuario.password }} <!-- Muestra la contraseña sin encriptar solo para el admin -->
+  {% else %}
+    *** <!-- Muestra "***" para los usuarios no administradores -->
+  {% endif %}
+</td>
+      </tbody>
+    </table>
+  </div>
+</body>
+
+  <aside class="aside active" id="aside">
+    <div class="head">
+      <div class="profile">
+        <img src="{% static 'Logoo.png' %}">
+        <p>SIEAP</p>
+      </div>
+      <ion-icon name="menu-outline" id="menu-outline"></ion-icon>
+    </div>
+    <div class="options">
+      <div>
+        <a href="{% url 'iniciol' %}"><ion-icon name="journal-outline"></ion-icon></a>
+        <a href="{% url 'iniciol' %}" class="option">Registros</a>
+      </div>
+      <div>
+        <a href="{% url 'alumno' %}"><ion-icon name="id-card-outline"></ion-icon></a>
+        <a href="{% url 'alumno' %}" class="option">Alumno</a>
+      </div>
+      <div>
+        <a href="{% url 'psicologo' %}"><ion-icon name="heart-half-outline"></ion-icon></a>
+        <a href="{% url 'psicologo' %}" class="option">Psicolog@</a>
+      </div>
+      <div>
+        <a href="{% url 'tutor' %}"><ion-icon name="glasses-outline"></ion-icon></a>
+        <a href="{% url 'tutor' %}" class="option">Tutor</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="contenido">
+    <!-- Aquí vas a meter contenido -->
+  </div>
+
+   <footer>
+    <div class="footer-left">
+      <p>Universidad Tecnológica de Tlaxcala</p>
+      <img src="{% static 'logoSieap.png' %}" alt="Sieap" class="texto">
+    </div>
+  </footer>
+
+    <script>
+
+      const aside = document.getElementById('aside');
+      const menu = document.getElementById('menu-outline');
+      menu.onclick = () => {
+        aside.classList.toggle('active');
+      };
+
+      // Busqueda en tiempo real
+      document.getElementById('search').addEventListener('keyup', function () {
+        const filter = this.value.toLowerCase();
+        const rows = document.querySelectorAll('#citasBody tr');
+
+        rows.forEach(row => {
+          const nombre = row.querySelector('.perfil-name').textContent.toLowerCase();
+          const correo = row.cells[2].textContent.toLowerCase();
+          const rol = row.cells[4].textContent.toLowerCase();
+          const status = row.cells[5].textContent.toLowerCase();
+
+          if (
+            nombre.includes(filter) ||
+            correo.includes(filter) ||
+            rol.includes(filter) ||
+            status.includes(filter)
+          ) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+
+      // Ordenar tabla
+      function sortTable(columnIndex) {
+        const table = document.getElementById('citasTable');
+        let switching = true;
+        let direction = 'asc';
+        let switchcount = 0;
+
+        while (switching) {
+          switching = false;
+          const rows = table.rows;
+
+          for (let i = 1; i < rows.length - 1; i++) {
+            let shouldSwitch = false;
+            const x = rows[i].getElementsByTagName('TD')[columnIndex];
+            const y = rows[i + 1].getElementsByTagName('TD')[columnIndex];
+
+            if (direction === 'asc' && x.textContent.toLowerCase() > y.textContent.toLowerCase()) {
+              shouldSwitch = true;
+            } else if (direction === 'desc' && x.textContent.toLowerCase() < y.textContent.toLowerCase()) {
+              shouldSwitch = true;
+            }
+
+            if (shouldSwitch) {
+              rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+              switching = true;
+              switchcount++;
+              break;
+            }
+          }
+
+          if (switchcount === 0 && direction === 'asc') {
+            direction = 'desc';
+            switching = true;
+          }
+        }
+      }
+
+      // Modal de eliminación
+let rowToDelete = null;
+const modal = document.getElementById('confirmModal');
+const cancelBtn = document.getElementById('cancelDelete');
+const confirmBtn = document.getElementById('confirmDelete');
+
+// Mostrar el modal cuando se hace clic en el icono de eliminar
+document.querySelectorAll('ion-icon[name="trash-outline"]').forEach(icon => {
+    icon.addEventListener('click', function () {
+        rowToDelete = this.closest('tr'); // Obtener la fila más cercana
+        modal.classList.add('show'); // Mostrar el modal
+    });
+});
+
+// Cancelar la eliminación (ocultar el modal)
+cancelBtn.onclick = () => {
+    modal.classList.remove('show'); // Ocultar el modal
+    rowToDelete = null;
+};
+
+// Confirmar la eliminación (ocultar el modal y eliminar la fila)
+confirmBtn.onclick = () => {
+    if (rowToDelete) {
+        rowToDelete.remove(); // Eliminar la fila
+        modal.classList.remove('show'); // Ocultar el modal
+    }
+};
+
+
+  // Función de búsqueda
+    // Función de búsqueda
+function searchTable() {
+    const input = document.getElementById("search");
+    const filter = input.value.toUpperCase();
+    const table = document.getElementById("registrosTable"); // Asegúrate de que el ID es correcto
+    const rows = table.getElementsByTagName("tr");
+
+    // Iterar sobre todas las filas y ocultar aquellas que no coinciden con el filtro
+    for (let i = 1; i < rows.length; i++) { // Empezar desde 1 para evitar el encabezado
+        const cells = rows[i].getElementsByTagName("td");
+        let match = false;
+
+        // Buscar en la columna de nombre, correo, etc.
+        for (let j = 0; j < cells.length; j++) {
+            const cell = cells[j];
+            if (cell) {
+                if (cell.textContent.toUpperCase().indexOf(filter) > -1) {
+                    match = true;
+                    break;
+                }
+            }
+        }
+
+        // Mostrar o esconder la fila
+        rows[i].style.display = match ? "" : "none";
+    }
+}
+function sortTable(columnIndex) {
+    const table = document.getElementById("registrosTable"); // Asegúrate de que el ID es correcto
+    const rows = Array.from(table.rows).slice(1); // Obtener todas las filas excepto la de encabezado
+    const isAscending = table.rows[0].cells[columnIndex].classList.contains("asc");
+    
+    // Ordenar las filas
+    rows.sort((rowA, rowB) => {
+        const cellA = rowA.cells[columnIndex].textContent.trim();
+        const cellB = rowB.cells[columnIndex].textContent.trim();
+
+        if (cellA < cellB) return isAscending ? -1 : 1;
+        if (cellA > cellB) return isAscending ? 1 : -1;
+        return 0;
+    });
+
+    // Reinsertar las filas ordenadas en la tabla
+    rows.forEach(row => table.appendChild(row));
+
+    // Alternar el orden para la próxima vez
+    table.rows[0].cells[columnIndex].classList.toggle("asc", !isAscending);
+    table.rows[0].cells[columnIndex].classList.toggle("desc", isAscending);
+}
+    </script>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
